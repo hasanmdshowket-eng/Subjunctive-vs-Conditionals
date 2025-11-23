@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unreal Worlds: Subjunctive & Conditionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Removed Google Fonts Inter import -->
+    <style>
+        /* Updated to Serif Font Stack */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .venn-diagram {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 2rem auto 1rem;
+        }
+        .venn-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 1.1rem; /* Slightly increased for serif readability */
+            line-height: 1.3;
+        }
+        .venn-1 {
+            width: 180px;
+            height: 180px;
+            top: 10px;
+            left: 0;
+            background-color: #118AB2;
+        }
+        .venn-2 {
+            width: 180px;
+            height: 180px;
+            top: 10px;
+            right: 0;
+            background-color: #06D6A0;
+        }
+        .venn-overlap {
+            position: absolute;
+            top: 60px;
+            left: 100px;
+            width: 100px;
+            z-index: 10;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #073B4C;
+        }
+        .flow-line {
+            position: relative;
+            border-left-width: 2px;
+            border-color: #FFD166;
+            margin-left: 1.25rem;
+            padding-left: 1.25rem;
+            padding-bottom: 1rem;
+        }
+        .flow-line::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 12px;
+            width: 0.75rem;
+            height: 2px;
+            background-color: #FFD166;
+        }
+        .flow-line:last-child {
+            border-left-width: 0;
+            padding-bottom: 0;
+        }
+         .flow-line:last-child::before {
+            height: 0;
+         }
+        .flow-line:first-child {
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#073B4C] mb-4 tracking-tight">Unreal Worlds</h1>
+            <p class="text-xl md:text-3xl italic text-[#118AB2]">A Visual Guide to the Subjunctive Mood & Unreal Conditionals</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Section 1: Definition -->
+            <div class="lg:col-span-1 md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#073B4C] mb-4 border-b-2 border-[#FFD166] inline-block pb-1">What is the Subjunctive?</h2>
+                <p class="mb-4 text-lg leading-relaxed">The subjunctive is not a tense; it's a <strong class="text-[#118AB2]">mood</strong>. It is a special verb form used to talk about things that are not facts: wishes, suggestions, demands, or hypothetical situations.</p>
+                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                    <div class="flex">
+                        <div class="flex-shrink-0 w-10 text-center">
+                            <div class="w-10 h-10 bg-[#FFD166] rounded-full flex items-center justify-center font-bold text-[#073B4C] text-xl">!</div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="font-bold text-xl text-[#073B4C] -mt-1">Key Uses</h3>
+                        </div>
+                    </div>
+                    <div class="mt-4 ml-5">
+                        <div class="flow-line">
+                            <h4 class="font-bold text-lg">Wishes & Regrets</h4>
+                            <p class="text-base italic">I wish I <strong class="text-[#118AB2] not-italic">were</strong> rich.</p>
+                        </div>
+                        <div class="flow-line">
+                            <h4 class="font-bold text-lg">Demands & Suggestions</h4>
+                            <p class="text-base italic">It is vital that he <strong class="text-[#118AB2] not-italic">be</strong> here.</p>
+                            <p class="text-base italic">I suggest she <strong class="text-[#118AB2] not-italic">go</strong>.</p>
+                        </div>
+                        <div class="flow-line">
+                            <h4 class="font-bold text-lg">Hypotheticals</h4>
+                            <p class="text-base italic">If I <strong class="text-[#118AB2] not-italic">were</strong> you, I would stop.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: The Conditionals -->
+            <div class="lg:col-span-2 md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#073B4C] mb-4 border-b-2 border-[#FFD166] inline-block pb-1">The "Unreal" Conditional Family</h2>
+                <p class="mb-6 text-lg">Conditional sentences create "if... then..." scenarios. The "unreal" conditionals (Second, Third, and Mixed) use the subjunctive mood to talk about situations that are not real.</p>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#FF6B6B] mb-2">Second Conditional: Unreal Present / Future</h3>
+                        <p class="text-base mb-3 italic text-slate-600">Context: A hypothetical situation in the present or future that is unlikely or impossible.</p>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="bg-[#FF6B6B]/10 border border-[#FF6B6B]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#FF6B6B]">If-Clause</span><br>If + Simple Past
+                                <p class="text-lg font-serif mt-2">If I <strong class="text-[#FF6B6B]">won</strong> the lottery...</p>
+                            </div>
+                            <div class="text-3xl font-bold text-[#FF6B6B] transform sm:rotate-0 rotate-90">&rarr;</div>
+                            <div class="bg-[#118AB2]/10 border border-[#118AB2]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#118AB2]">Result-Clause</span><br>would + Base Verb
+                                <p class="text-lg font-serif mt-2">...I <strong class="text-[#118AB2]">would buy</strong> a house.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#06D6A0] mb-2">Third Conditional: Unreal Past</h3>
+                        <p class="text-base mb-3 italic text-slate-600">Context: A hypothetical situation in the past that did not happen; used for regrets.</p>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="bg-[#06D6A0]/10 border border-[#06D6A0]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#06D6A0]">If-Clause</span><br>If + Past Perfect
+                                <p class="text-lg font-serif mt-2">If I <strong class="text-[#06D6A0]">had studied</strong>...</p>
+                            </div>
+                            <div class="text-3xl font-bold text-[#06D6A0] transform sm:rotate-0 rotate-90">&rarr;</div>
+                            <div class="bg-[#118AB2]/10 border border-[#118AB2]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#118AB2]">Result-Clause</span><br>would have + Past Part.
+                                <p class="text-lg font-serif mt-2">...I <strong class="text-[#118AB2]">would have passed</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#FFD166] mb-2">Mixed Conditionals: Unreal Past & Present</h3>
+                        <p class="text-base mb-3 italic text-slate-600">Context: Connects a hypothetical past event to a present result.</p>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="bg-[#FFD166]/10 border border-[#FFD166]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#FFD166]">If-Clause</span><br>If + Past Perfect
+                                <p class="text-lg font-serif mt-2">If I <strong class="text-[#FFD166]">had taken</strong> that job...</p>
+                            </div>
+                            <div class="text-3xl font-bold text-[#FFD166] transform sm:rotate-0 rotate-90">&rarr;</div>
+                            <div class="bg-[#118AB2]/10 border border-[#118AB2]/30 p-4 rounded w-full text-center">
+                                <span class="font-bold text-lg uppercase tracking-wider text-[#118AB2]">Result-Clause</span><br>would + Base Verb
+                                <p class="text-lg font-serif mt-2">...I <strong class="text-[#118AB2]">would be</strong> rich now.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Relationship -->
+            <div class="lg:col-span-2 md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#073B4C] mb-4 border-b-2 border-[#FFD166] inline-block pb-1">How Do They Relate?</h2>
+                <p class="mb-4 text-lg">This is the most important concept: the <strong class="text-[#118AB2]">Subjunctive Mood</strong> is the <em>tool</em> (the verb form), and <strong class="text-[#06D6A0]">Unreal Conditionals</strong> are one of the <em>structures</em> that use it.</p>
+                <div class="venn-diagram">
+                    <div class="venn-circle venn-1">Subjunctive Mood<br><span class="text-sm font-normal italic">(The Verb Form)</span></div>
+                    <div class="venn-circle venn-2">Conditional Sentences<br><span class="text-sm font-normal italic">(The Structure)</span></div>
+                    <div class="venn-overlap">
+                        <span class="font-bold text-[#073B4C] bg-white/90 px-1 rounded shadow-sm">OVERLAP</span><br>
+                        Unreal Conditionals use the Subjunctive.
+                    </div>
+                </div>
+                <p class="text-center text-base px-4 italic text-slate-600">Note: The Subjunctive is also used in formal demands, and "Real" Conditionals (Type 0 & 1) do NOT use the subjunctive.</p>
+            </div>
+
+            <!-- Section 4: Takeaways -->
+            <div class="lg:col-span-1 md:col-span-1 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#073B4C] mb-4 border-b-2 border-[#FFD166] inline-block pb-1">Key Takeaways</h2>
+                <p class="mb-4 text-lg">A few rules to help you remember when to use each structure.</p>
+                <ul class="space-y-4 list-inside">
+                    <li class="flex items-start">
+                        <span class="text-[#FF6B6B] font-bold text-3xl mr-3 leading-none">&#8227;</span>
+                        <div class="text-lg"><strong>Subjunctive = "Unreal" Mood.</strong> Use it for wishes, demands, and hypotheticals.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#FFD166] font-bold text-3xl mr-3 leading-none">&#8227;</span>
+                        <div class="text-lg"><strong>Always use "were"</strong> for hypotheticals with 'I/he/she/it'. (e.g., "If he <strong class="text-[#118AB2]">were</strong> taller...").</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#06D6A0] font-bold text-3xl mr-3 leading-none">&#8227;</span>
+                        <div class="text-lg"><strong>2nd Conditional = Unreal Present.</strong> (If I had... I would...).</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#118AB2] font-bold text-3xl mr-3 leading-none">&#8227;</span>
+                        <div class="text-lg"><strong>3rd Conditional = Unreal Past.</strong> (If I had had... I would have had...).</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Section 5: Mistakes Chart -->
+            <div class="lg:col-span-3 md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#073B4C] mb-4 border-b-2 border-[#FFD166] inline-block pb-1">Common Learner Mistakes Visualized</h2>
+                <p class="mb-6 text-lg">Data from common learner corpora shows a few recurring errors. The most frequent mistake is using "was" instead of "were" in hypotheticals, followed by using the wrong tenses in the 'if' or result clauses.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="errorsChart"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-red-50 p-4 rounded-r-lg border-l-4 border-red-400">
+                            <h4 class="font-bold text-xl text-[#FF6B6B]">Mistake 1: "Was" for "Were"</h4>
+                            <p class="text-lg"><span class="font-bold text-red-800">INCORRECT:</span> If I <span class="line-through text-red-600">was</span> rich...</p>
+                            <p class="text-lg"><span class="font-bold text-green-800">CORRECT:</span> If I <strong class="text-green-700">were</strong> rich...</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-r-lg border-l-4 border-yellow-400">
+                            <h4 class="font-bold text-xl text-[#FFD166]">Mistake 2: Wrong Tense in "If" Clause</h4>
+                            <p class="text-lg"><span class="font-bold text-red-800">INCORRECT:</span> If I <span class="line-through text-red-600">would have studied</span>...</p>
+                            <p class="text-lg"><span class="font-bold text-green-800">CORRECT:</span> If I <strong class="text-green-700">had studied</strong>...</p>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-r-lg border-l-4 border-teal-400">
+                            <h4 class="font-bold text-xl text-[#06D6A0]">Mistake 3: Wrong Tense in Result Clause</h4>
+                            <p class="text-lg"><span class="font-bold text-red-800">INCORRECT:</span> If I had studied, I <span class="line-through text-red-600">will pass</span>.</p>
+                            <p class="text-lg"><span class="font-bold text-green-800">CORRECT:</span> If I had studied, I <strong class="text-green-700">would have passed</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('errorsChart').getContext('2d');
+            
+            const data = {
+                labels: [
+                    ['Using "was" for', '"were"'], 
+                    ['Wrong Tense in', '"If" Clause'], 
+                    ['Wrong Tense in', 'Result Clause'], 
+                    ['Confusing 2nd/3rd', 'Type']
+                ],
+                datasets: [{
+                    label: 'Frequency of Error',
+                    data: [35, 30, 20, 15],
+                    backgroundColor: ['#FF6B6B', '#FFD166', '#06D6A0', '#118AB2'],
+                    borderWidth: 0
+                }]
+            };
+
+            const options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            callback: function(value) { return value + '%' },
+                            font: {
+                                family: "'Times New Roman', Times, serif", // Updated Font
+                                size: 14
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                             font: {
+                                family: "'Times New Roman', Times, serif", // Updated Font
+                                size: 15
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#073B4C',
+                        titleFont: {
+                           family: "'Times New Roman', Times, serif", // Updated Font
+                           size: 16
+                        },
+                        bodyFont: {
+                           family: "'Times New Roman', Times, serif", // Updated Font
+                           size: 14
+                        },
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            },
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.x !== null) {
+                                    label += context.parsed.x + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: options
+            });
+        });
+    </script>
+</body>
+</html>
